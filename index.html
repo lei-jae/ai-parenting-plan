@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 时代育儿方案 v0.5｜10 岁家庭定制版</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --paper: #ffffff;
+    --ink: #1f2937;
+    --muted: #5b6574;
+    --line: #dbe2ea;
+    --brand: #1f6f5c;
+    --brand-dark: #145244;
+    --brand-soft: #e8f4f0;
+    --accent: #b45309;
+    --accent-soft: #fff4e2;
+    --danger: #b42318;
+    --danger-soft: #fdecea;
+    --blue: #1d4ed8;
+    --blue-soft: #eef4ff;
+    --radius: 14px;
+    --shadow: 0 8px 24px rgba(15, 23, 42, .06);
+    --font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .layout {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  .hero {
+    background:
+      radial-gradient(circle at 100% 0, rgba(255,255,255,.18), transparent 38%),
+      linear-gradient(135deg, var(--brand-dark), var(--brand));
+    color: #fff;
+    border-radius: 22px;
+    padding: 34px 34px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .82;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+  }
+
+  .hero p {
+    margin: 0;
+    max-width: 820px;
+    color: rgba(255,255,255,.9);
+    font-size: 15px;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.28);
+    background: rgba(255,255,255,.1);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .toc {
+    margin: 22px 0 26px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .toc h2 {
+    font-size: 14px;
+    margin: 0 0 10px;
+    color: var(--muted);
+    letter-spacing: .08em;
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 2px 26px;
+    font-size: 14px;
+  }
+
+  section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin: 18px 0;
+    box-shadow: var(--shadow);
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--brand-dark);
+    letter-spacing: -.01em;
+  }
+
+  h2 .num {
+    display: inline-block;
+    min-width: 36px;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    margin: 24px 0 10px;
+    font-size: 17px;
+    line-height: 1.4;
+    color: #111827;
+  }
+
+  h4 {
+    margin: 16px 0 8px;
+    font-size: 15px;
+    color: var(--brand-dark);
+  }
+
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+
+  strong { color: #111827; }
+
+  .lead {
+    font-size: 16px;
+    color: #263243;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin: 14px 0;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #fbfcfd;
+  }
+
+  .card h3, .card h4 { margin-top: 0; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+  .card.brand {
+    background: var(--brand-soft);
+    border-color: #cfe5dd;
+  }
+
+  .card.warm {
+    background: var(--accent-soft);
+    border-color: #f1dfc0;
+  }
+
+  .card.danger {
+    background: var(--danger-soft);
+    border-color: #f2cfca;
+  }
+
+  .card.blue {
+    background: var(--blue-soft);
+    border-color: #d4e1ff;
+  }
+
+  .callout {
+    border-left: 4px solid var(--brand);
+    background: var(--brand-soft);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin: 14px 0;
+  }
+
+  .callout.warn {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: var(--danger-soft);
+  }
+
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 640px;
+    background: #fff;
+  }
+
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  th {
+    background: #f1f5f9;
+    color: #273244;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: 0; }
+  td ul { margin: 0; padding-left: 18px; }
+
+  .prompt {
+    margin: 8px 0;
+    padding: 10px 13px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .pact {
+    border: 1.5px solid var(--brand);
+    border-radius: 14px;
+    padding: 18px 20px;
+    background: #fcfffe;
+    margin: 16px 0;
+  }
+
+  .pact-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+
+  .pact-title h3 { margin: 0; }
+
+  .check {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 3px;
+    vertical-align: -2px;
+    margin-right: 6px;
+    background: #fff;
+  }
+
+  .kicker {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+
+  .footer {
+    margin-top: 22px;
+    padding: 18px 6px 0;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+  }
+
+  .small { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .layout { padding: 14px 10px 40px; }
+    .hero { padding: 24px 20px 22px; border-radius: 18px; }
+    section { padding: 20px 16px; }
+    h2 { font-size: 20px; }
+    h3 { font-size: 16px; }
+  }
+
+  @media print {
+    body { background: #fff; font-size: 10.5pt; line-height: 1.6; }
+    .layout { max-width: none; padding: 0; }
+    .hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; border-radius: 0; }
+    .toc { display: none; }
+    section {
+      box-shadow: none;
+      border: 0;
+      border-top: 1px solid #cbd5e1;
+      border-radius: 0;
+      padding: 14px 0;
+      margin: 0;
+      break-inside: auto;
+    }
+    h2, h3 { break-after: avoid; }
+    .card, .callout, .table-wrap, .pact { break-inside: avoid; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <header class="hero">
+    <div class="eyebrow">Family AI Plan · Discussion Draft</div>
+    <h1>AI 时代育儿方案 v0.5<br>10 岁家庭定制版</h1>
+    <p>独立思考 · AI 常识 · 安全使用 · 科创作品 · 真实关系。目标不是把 AI 管死，而是让孩子学会“自己先想、用 AI 帮忙、做出真实作品、能讲清楚自己做了什么”。</p>
+    <div class="meta">
+      <span class="pill">版本 v0.5 · 2026-12-15</span>
+      <span class="pill">新增：AI 基本常识课</span>
+      <span class="pill">10 岁 / 小学阶段</span>
+      <span class="pill">设备：iPad · Switch · 豆包</span>
+      <span class="pill">目标：学校科创 + 简单作品</span>
+      <span class="pill">设备亲子共用</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="目录">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#s0">一页纸总览</a></li>
+      <li><a href="#s1">家庭优势与风险</a></li>
+      <li><a href="#s2">设备与内容安全系统</a></li>
+      <li><a href="#s3">思考与学习系统</a> · <a href="#ai-basics">AI 基本常识课</a></li>
+      <li><a href="#s4">科创作品系统</a></li>
+      <li><a href="#s5">关系与反隐瞒系统</a></li>
+      <li><a href="#s6">家庭公约 v0.4</a></li>
+      <li><a href="#s7">第一周执行表</a></li>
+      <li><a href="#s8">观察指标</a></li>
+      <li><a href="#s9">还需确认的信息</a></li>
+      <li><a href="#s10">本版变化与依据</a></li>
+    </ol>
+  </nav>
+
+  <section id="s0">
+    <h2>一页纸总览</h2>
+    <div class="callout">
+      <p><strong>家庭目标：</strong>让孩子在 10—12 岁这两年里，学会“自己先想、用 AI 帮忙、做出真实作品、能讲清楚自己做了什么”，而不是被 AI 或屏幕牵着走。</p>
+    </div>
+
+    <div class="grid">
+      <div class="card brand">
+        <h4>三条底线</h4>
+        <ol>
+          <li><strong>不替代思考</strong>：先自己想 5 分钟，再问 AI；AI 给提示和反馈，不直接代写作业/作品报告。</li>
+          <li><strong>不隐瞒、不越界</strong>：只在公共区域、按约定时间使用；遇到问题/不良内容先告诉爸妈；爸妈承诺“说真话先不骂”。</li>
+          <li><strong>不牺牲安全与生活</strong>：不良内容、隐私、睡眠、运动、真实朋友优先；设备不进卧室。</li>
+        </ol>
+      </div>
+      <div class="card blue">
+        <h4>四个系统</h4>
+        <ol>
+          <li><strong>设备与内容安全</strong>：共用 iPad 儿童账户、Switch 家长控制、豆包单入口、公共区域使用。</li>
+          <li><strong>思考与学习</strong>：5 分钟规则、提示阶梯、苏格拉底式提问、错题本 2.0、AI 基本常识课。</li>
+          <li><strong>科创作品</strong>：学校任务 + 辅导老师 + 家庭分工；孩子是作者，AI 是助手。</li>
+          <li><strong>关系与反隐瞒</strong>：每日 15 分钟对话、每周家庭会议、说真话免责、冲突修复。</li>
+        </ol>
+      </div>
+      <div class="card warm">
+        <h4>一个节奏</h4>
+        <ul>
+          <li><strong>每天</strong>：15 分钟专属对话；所有娱乐屏幕统一计时。</li>
+          <li><strong>每周</strong>：2—3 次 20 分钟错题练习；1 次 30 分钟“家庭 AI 实验室”；1 次 20—30 分钟家庭会议。</li>
+          <li><strong>每月</strong>：设备/隐私检查；作品进度复盘。</li>
+          <li><strong>每学期</strong>：修订家庭公约。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>1. 这个家庭最大的优势和最大的风险</h2>
+    <div class="two-col">
+      <div class="card brand">
+        <h3>优势</h3>
+        <ul>
+          <li>父母自己就是 AI 重度用户，懂工具、懂模型差异，能教孩子“验证”和“比较”，这是很多家庭没有的资源。</li>
+          <li>只有豆包一个孩子入口，没有多平台失控；规则容易落地。</li>
+          <li>有学校科创和辅导老师这条真实项目线，可以把“刷 AI”转成“做作品”，正好回应“不愿思考”和“学习差距”。</li>
+        </ul>
+      </div>
+      <div class="card danger">
+        <h3>风险</h3>
+        <ol>
+          <li><strong>父母双标风险</strong>：孩子会想“你们天天用 AI，为什么我不能？”<br>解决：父母不在孩子面前把 AI 当“偷懒工具”；示范“先想、再用、会验证、会说明”；工作账号和孩子入口分开；明确告诉孩子：能力越大，权限越大，你证明能负责，我们就逐步放开。</li>
+          <li><strong>共用设备风险</strong>：iPad 上有爸妈的工作账号、聊天、浏览器；孩子可能误触或看到成人内容，也可能直接用爸妈的 AI 账号。<br>解决：给孩子独立的儿童账户/受限模式；工作 AI（opm workbuddy、DeepSeek 等）退出登录或加密码/面容；孩子使用时在客厅公共区域。</li>
+          <li><strong>对话型 AI 风险</strong>：豆包语音/对话很像人，10 岁孩子容易把它当朋友或权威，也可能用它抄作业。<br>解决：不独立注册（据 2025 年公开报道，豆包年龄限制为 12+，10 岁低于门槛）；家长账号 + 公共区域 + 任务化使用 + 三句话复盘。</li>
+          <li><strong>冲突/隐瞒风险</strong>：管太紧 → 偷偷用；管太松 → 失控。<br>解决：规则共同制定；说真话先不骂；违规处理以“修复”为主，不没收全部生活。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>2. 设备与内容安全系统</h2>
+
+    <h3>2.1 一张表看清每台设备怎么管</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>设备 / 入口</th>
+            <th>主要风险</th>
+            <th>家庭规则</th>
+            <th>父母要做的设置</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>豆包对话体</strong></td>
+            <td>拟人化依赖、错误答案、直接要作业答案、语音隐私、不良内容</td>
+            <td>只在客厅；用家长账号/家长在场；打开前说目的；学习型 15—20 分钟、任务完成即停；闲聊型每天 ≤15—20 分钟；不输入姓名/学校/照片/声音；不聊恋爱/秘密关系</td>
+            <td>不给孩子独立注册（12+）；若 App 有青少年/未成年人模式就开启；关闭麦克风/照片/通讯录等不必要权限；检查隐私设置；支付关闭</td>
+          </tr>
+          <tr>
+            <td><strong>iPad（共用）</strong></td>
+            <td>爸妈工作账号被误用、浏览器不良内容、短视频/游戏、应用内购买、AI 功能</td>
+            <td>用儿童账户/受限模式；只装白名单 App；不进卧室；睡前 1 小时不用；与 Switch 共用“娱乐屏幕预算”</td>
+            <td>建儿童账户或使用屏幕使用时间；内容和隐私限制；购买需批准；App 安装需批准；Safari 安全搜索/限制成人网站；把工作 App 移出孩子主屏或退出登录；关闭自动填充密码</td>
+          </tr>
+          <tr>
+            <td><strong>Switch</strong></td>
+            <td>游戏成瘾、暴力/成人内容、陌生人在线聊天、内购、熬夜</td>
+            <td>主机放客厅；只玩年龄适宜游戏；不向陌生人开放好友/语音；不内购；Switch 时间计入娱乐预算；建议主要放周末，工作日收起</td>
+            <td>用 Nintendo Switch 家长控制 App 设置每日/每周时长、年龄分级限制、禁止购买、限制在线游玩/好友；定期看游玩记录；游戏盒/账号由父母管理</td>
+          </tr>
+          <tr>
+            <td><strong>父母的 AI 工具</strong><br><span class="small">DeepSeek、opm workbuddy、MiniMax 4 等</span></td>
+            <td>孩子误用/看到工作内容；父母双标</td>
+            <td>工作账号不放在孩子可自由使用的入口；需要一起用时，父母在场，当成“家庭 AI 实验室”</td>
+            <td>工作账号退出共享 iPad 或设独立密码/面容；不在餐桌上处理工作；不在孩子面前说“直接用 AI 糊弄一下”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.2 屏幕预算（试行两周，按睡眠/作业/情绪调整）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>项目</th>
+            <th>上学日</th>
+            <th>周末 / 假期</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>娱乐屏幕总预算（Switch + iPad 非学习 + AI 闲聊）</td>
+            <td>≤ 40 分钟/天</td>
+            <td>≤ 90 分钟/天</td>
+          </tr>
+          <tr>
+            <td>学习型使用（iPad 查资料、豆包学习）</td>
+            <td>按任务，单次 ≤25 分钟</td>
+            <td>按任务，单次 ≤25 分钟</td>
+          </tr>
+          <tr>
+            <td>科创项目制作</td>
+            <td>与作业/项目时间合并</td>
+            <td>每次 45—60 分钟，中间休息</td>
+          </tr>
+          <tr>
+            <td>卧室 / 餐桌 / 睡前 1 小时</td>
+            <td>全部无屏</td>
+            <td>全部无屏</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>执行方式</h4>
+    <ul>
+      <li>先完成“睡眠、作业、运动、家务/阅读”，再打开娱乐屏幕；用可视化计时器（沙漏/厨房计时器）。</li>
+      <li>Switch 建议作为“周末家庭游戏”或“完成任务后的固定时段”，不要成为每天默认选项。</li>
+      <li>一次只开一个屏幕；iPad 学习/豆包使用时，Switch 收起。</li>
+      <li>周末家庭会议可以调整数字，但要写进公约；不临时“看心情”加时或没收。</li>
+    </ul>
+
+    <h3>2.3 内容安全三层防线</h3>
+    <ol>
+      <li><strong>平台/设备层</strong>：儿童账户、屏幕使用时间、内容限制、Switch 年龄分级与在线限制、App 内青少年模式、支付关闭。</li>
+      <li><strong>环境层</strong>：公共区域使用；不进卧室、不戴耳机独处；父母偶尔旁听（不是每句监控）。</li>
+      <li><strong>对话层</strong>：教孩子“遇到不适内容就按暂停键告诉爸妈”；父母听到后先感谢、不责骂；保存证据/屏蔽/举报。</li>
+    </ol>
+
+    <div class="callout">
+      <p><strong>遇到不良内容的处理话术：</strong></p>
+      <p>“谢谢你告诉我，这不是你的错。我们先离开这个页面，保存证据，再看怎么屏蔽和举报。你愿意跟我说说你看到了什么吗？”</p>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>3. 思考与学习系统</h2>
+    <p class="small">回应“不愿独自思考 + 学习差距”。</p>
+
+    <h3>3.1 5 分钟规则 + 提示阶梯</h3>
+    <div class="two-col">
+      <div class="card brand">
+        <h4>5 分钟规则</h4>
+        <ul>
+          <li>遇到难题，先用纸笔自己试 5 分钟：写下“已知什么、卡在哪、试过什么”。</li>
+          <li>5 分钟后仍卡住，才打开豆包；而且只能要<strong>提示</strong>，不能要<strong>答案</strong>。</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h4>提示阶梯（让孩子自己对豆包说）</h4>
+        <ol>
+          <li>“请先问我：我已经知道什么、卡在哪，不要直接给答案。”</li>
+          <li>“请只给一个提示，不要给完整步骤。”</li>
+          <li>“再给一个提示，但还是不要给答案。”</li>
+          <li>“请把这道题的关键知识点讲给我听，然后出一道更简单的题让我试。”</li>
+          <li>最后才核对答案；核对后关掉 AI，自己重做一遍。</li>
+        </ol>
+      </div>
+    </div>
+
+    <h4>给豆包的可复制提示词</h4>
+    <div class="prompt">请当我的苏格拉底式老师：不要直接给答案，每次只问我一个问题，直到我自己想出来。</div>
+    <div class="prompt">我卡在这道题的第 2 步。请只给提示，不要给答案；如果我再想不出来，再给第二个提示。</div>
+    <div class="prompt">请根据我这道错题找出知识点，出 3 道同类题。先不要给答案，等我做完你再批改。</div>
+    <div class="prompt">这是我写的作文初稿。请只提 3 条修改建议（结构/逻辑/用词），不要替我重写。</div>
+    <div class="prompt">请说出你这个回答的依据，并列出 2 个可能出错的地方；我会去查证。</div>
+
+    <h3>3.2 每天 3 句话复盘</h3>
+    <ol>
+      <li>“我今天问了什么？”</li>
+      <li>“豆包帮了哪一步？”</li>
+      <li>“我验证了吗？最后我自己做了什么？”</li>
+    </ol>
+
+    <h3>3.3 错题本 2.0（每周 2—3 次，每次 20 分钟）</h3>
+    <ol>
+      <li>从本周作业/考试中选 2—3 道错题（不是全部）。</li>
+      <li>用豆包找知识点、出 3 道同类题（只出题，不给答案）。</li>
+      <li>孩子独立做；做完后给豆包/家长批改。</li>
+      <li>第二天再做一遍同类题；做对了标记“已掌握”，还错就写“卡点”。</li>
+      <li>周末让父母/辅导老师听孩子用自己的话讲一遍。</li>
+    </ol>
+    <div class="callout warn">
+      <p><strong>关键：</strong>看“孩子离开 AI 还能不能做出来”，不是看“AI 讲得清不清楚”。</p>
+    </div>
+
+    <h3>3.4 学习差距的缩小方法</h3>
+    <ul>
+      <li><strong>每两周只抓 1 个薄弱点</strong>（例如数学应用题、英语单词、语文阅读），不要同时铺开。</li>
+      <li><strong>诊断 → 练习 → 应用</strong>：辅导老师/学校老师给诊断；家庭用豆包做提示/出同类题；孩子把学会的东西用在一个小任务/科创项目上。</li>
+      <li><strong>和辅导老师对齐</strong>：请老师给“周目标 + 一条反馈”；告诉老师家庭规则——可以用 AI 辅助，但孩子必须能解释、能独立做，不能直接给成品。</li>
+      <li>记录“独立完成率”，比分数更有用；每两周看一次“这一类题我能不能自己讲清楚”。</li>
+    </ul>
+
+    <h3>3.5 父母要注意</h3>
+    <ul>
+      <li>不要替孩子问豆包，然后把答案讲给孩子；这会剥夺他的“提问”练习。</li>
+      <li>不要每天查所有对话；看三句话复盘、看作品、看错题本是否坚持。</li>
+      <li>赞美过程：“你刚才自己想了 5 分钟才问，很好”，而不是只夸“做对了”。</li>
+    </ul>
+
+    <h3 id="ai-basics">3.6 AI 基本常识课（10 岁版 · 4 周闯关）</h3>
+    <p class="small">适合 10 岁男孩的学法：不背术语，用游戏、Switch、科创制作和“找茬”来理解；每次 20—30 分钟，父母陪，最后做一张“我的 AI 使用卡”。</p>
+
+    <div class="callout">
+      <p><strong>一句话记住：</strong>AI 很会“猜规律”，但它不知道真假，也没有真实感情；你要做那个会判断的人。</p>
+    </div>
+
+    <h4>3.6.1 八个核心概念（用生活例子讲）</h4>
+    <div class="grid">
+      <div class="card brand">
+        <h4>1. AI 不是人，也不是魔法</h4>
+        <p>AI 是从大量例子里找规律，再预测/生成结果。它看起来会思考，但不像人一样“懂”或“有意识”。就像 Switch 里的敌人会根据你的操作反应，背后是程序规则。</p>
+      </div>
+      <div class="card blue">
+        <h4>2. 生成式 AI 是“高级接龙”</h4>
+        <p>它根据学过的海量文字/图片，猜“下一个最可能是什么”，所以能写作文、画画、聊天。它不一定查过事实；有些工具能联网，但组织答案时仍可能出错。</p>
+      </div>
+      <div class="card warm">
+        <h4>3. AI 会“编”（幻觉）</h4>
+        <p>AI 会把不存在的资料、数字、人名、链接说得像真的，这叫“幻觉/编造”。它通常不是故意骗你，而是“猜得太顺”。重要的事必须查两个可靠来源。</p>
+      </div>
+      <div class="card blue">
+        <h4>4. 提示词 = 给 AI 的任务单</h4>
+        <p>好提示词说清四件事：我要做什么、我的背景/水平、有什么限制、要什么格式。比如“别直接给答案，只给提示，每次只问一个问题”。</p>
+      </div>
+      <div class="card warm">
+        <h4>5. AI 也有偏见</h4>
+        <p>AI 从数据里学，数据里如果有偏见、过时信息或错误，它也会学进去。AI 说得自信 ≠ 说得对；它不会自动判断公平和对错。</p>
+      </div>
+      <div class="card danger">
+        <h4>6. AI 没有真实情感，也不能替你负责</h4>
+        <p>豆包说“我懂你/我想你”是按语言模式生成的回应，不是真的有感情。它可以是练习伙伴，但不能替你做决定、道歉或承担后果；难受的事找爸妈/老师。</p>
+      </div>
+      <div class="card blue">
+        <h4>7. 隐私与数字足迹</h4>
+        <p>你和 AI 的对话可能被保存、分析或用于改进产品。真实姓名、学校、住址、照片、声音、密码、同学信息都不说；上传前先问“我愿意让陌生人看到吗？”</p>
+      </div>
+      <div class="card danger">
+        <h4>8. 深度伪造：有图不一定有真相</h4>
+        <p>AI 能做出逼真的换脸、假声音、假视频。看到惊人图片/视频先别转发：查来源、看谁发的、有没有其他可信报道；也不要做/传播同学或别人的 AI 换脸。</p>
+      </div>
+    </div>
+
+    <h4>3.6.2 七个动手实验 / 游戏（每次 15—20 分钟，父母陪同）</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>游戏 / 实验</th><th>怎么做</th><th>学到什么</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>接龙机器</strong></td><td>父母说半句话，孩子猜下一个词/下一句；玩 10 轮，再让豆包接同一句话，对比谁猜得更有道理。</td><td>AI 是概率预测/接龙，不是“真懂”</td></tr>
+          <tr><td><strong>豆包找错</strong></td><td>问豆包一个孩子熟悉的问题（恐龙、游戏、科学知识），一起查书/权威网站；记录“它对在哪、错在哪、不确定在哪”。</td><td>幻觉、验证、两个独立来源</td></tr>
+          <tr><td><strong>提示词 A/B/C</strong></td><td>同一个问题用三种问法：①直接要答案；②只要提示；③当苏格拉底老师只提问。比较哪个更适合学习。</td><td>提示词四要素、AI 当学习教练</td></tr>
+          <tr><td><strong>AI 当游戏设计师</strong></td><td>孩子设计一个 Switch 游戏关卡/规则，写成清楚说明让豆包找漏洞、提 3 条建议；孩子判断采纳哪条、为什么。</td><td>逻辑表达、批判判断、不把决定权交给 AI</td></tr>
+          <tr><td><strong>多模型侦探</strong></td><td>父母陪同，用豆包和 DeepSeek 回答同一个问题，比较差异：谁更准确？谁可能错？为什么？</td><td>没有单一 AI 是“标准答案”、交叉验证</td></tr>
+          <tr><td><strong>数据权限侦探</strong></td><td>一起看 iPad 上 App 请求的权限（麦克风、相机、位置、通讯录），讨论哪些必要、哪些关掉，做一张“家庭隐私权限表”。</td><td>隐私、数据、数字足迹</td></tr>
+          <tr><td><strong>真假侦探</strong></td><td>找两张图/两段话（一张真实、一张可疑/AI 生成），找线索并查来源；讨论“有图不一定有真相”。</td><td>深度伪造、来源核查</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>3.6.3 四周闯关路线（每周 20—30 分钟）</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>周次</th><th>主题</th><th>学什么</th><th>玩什么 / 做什么</th><th>本周产出</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第 1 周</td>
+            <td>AI 是猜规律机器</td>
+            <td>概念 1—2</td>
+            <td>接龙机器 + 豆包找错（1 次）</td>
+            <td>一张“AI 是什么”小海报 / 第一条“豆包错题卡”</td>
+          </tr>
+          <tr>
+            <td>第 2 周</td>
+            <td>AI 会编，提示词是任务单</td>
+            <td>概念 3—4</td>
+            <td>豆包找错 + 提示词 A/B/C</td>
+            <td>自己的“好提示词卡”（至少 3 条）</td>
+          </tr>
+          <tr>
+            <td>第 3 周</td>
+            <td>偏见、隐私与情感</td>
+            <td>概念 5—7</td>
+            <td>数据权限侦探 + 问豆包“你有感情吗”，对比真人回答</td>
+            <td>家庭隐私权限表 + “AI 不是人”对比表</td>
+          </tr>
+          <tr>
+            <td>第 4 周</td>
+            <td>深度伪造与作品诚信</td>
+            <td>概念 8 + 复习</td>
+            <td>真假侦探（找出可疑图片/说法）+ 用 AI 帮一个科创小点子</td>
+            <td>“我的 AI 使用卡” + 10 题小测</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>3.6.4 10 道小测（孩子自测，父母对答案）</h4>
+    <ol>
+      <li>AI 回答问题主要靠什么？ A. 真懂 B. 从数据中找规律/预测 C. 查字典</li>
+      <li>AI 说“我懂你”，说明它真的有感情吗？为什么？</li>
+      <li>AI 把不存在的资料说得像真的，这叫什么？</li>
+      <li>用 AI 查重要事实，应该怎么做？</li>
+      <li>哪些信息不能告诉 AI？至少说出 3 个。</li>
+      <li>作业遇到难题，正确用 AI 的方式是什么？</li>
+      <li>好提示词至少要说清哪几件事？</li>
+      <li>为什么 AI 可能会有偏见？</li>
+      <li>AI 生成的逼真换脸/假声音视频可能被用来骗人，这叫什么？看到后怎么办？</li>
+      <li>用 AI 做科创作品，谁对作品负责？AI 负责什么？</li>
+    </ol>
+    <details>
+      <summary>查看答案</summary>
+      <ol>
+        <li>B。它是根据数据找规律/预测，不是像人一样“真懂”。</li>
+        <li>没有。它是按语言模式生成的回应，没有真实情感和意识。</li>
+        <li>幻觉 / 编造（hallucination）。</li>
+        <li>至少找两个独立、可靠的来源验证；不把 AI 的话直接当事实。</li>
+        <li>真实姓名、学校、住址、照片、声音、密码、同学信息、家庭敏感信息等，任意 3 个即可。</li>
+        <li>先自己想 5 分钟；让 AI 只给提示/检查/出同类题，不直接抄答案；做完自己讲一遍。</li>
+        <li>目标、背景/水平、限制、输出格式（或“我要做什么、你怎么帮、不要做什么”）。</li>
+        <li>它从数据中学习；数据/规则里的偏见和错误会被学进去，它不会自动判断对错。</li>
+        <li>深度伪造。先别转发：查来源、看谁发的、找其他可信报道；不传播、不制作别人的换脸。</li>
+        <li>我负责。选题、动手、验证、讲解和结果都由我承担；AI 只是助手，帮我查资料、给提示、检查。</li>
+      </ol>
+    </details>
+
+    <h4>3.6.5 父母带学要点</h4>
+    <ul>
+      <li><strong>像玩游戏一样：</strong>每周固定 20—30 分钟，不考试、不背术语；多问“你发现了什么？”“AI 哪里可能错？”“真人会怎么反应？”</li>
+      <li><strong>不妖魔化 AI：</strong>承认它有用，同时教边界；避免“看吧，我说 AI 不行”的证明心态。</li>
+      <li><strong>让孩子当小老师：</strong>学完一个概念，让孩子用自己的话讲给爸妈听；能讲清楚才算真懂。</li>
+      <li><strong>和科创项目连起来：</strong>每次项目日志都写“AI 帮了什么 / 我验证了什么”，把常识变成作品能力。</li>
+      <li><strong>贴在书桌上的 6 句口诀：</strong></li>
+    </ul>
+    <div class="pact">
+      <div class="pact-title"><h3>我的 AI 使用卡（10 岁版）</h3><span class="small">可以打印/贴在书桌</span></div>
+      <ol>
+        <li>AI 是猜规律，不是神。</li>
+        <li>AI 会编，重要的事查两个来源。</li>
+        <li>先自己想 5 分钟，再让 AI 给提示。</li>
+        <li>不让 AI 替我写作业/做作品。</li>
+        <li>名字/学校/照片/声音/密码不上传。</li>
+        <li>AI 没有真实感情；难受的事找爸妈。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>4. 科创作品系统</h2>
+    <p class="small">结合学校任务、辅导老师与家庭分工。</p>
+
+    <h3>4.1 目标</h3>
+    <p>到本学期/本学年末，孩子能完整完成 <strong>1—2 个简单科创作品</strong>，并做到：</p>
+    <ul>
+      <li>自己说清：为什么要做、原理是什么、我做了什么、AI 帮了哪一步、失败过什么、怎么改的。</li>
+      <li>有一个实物/模型/代码/实验记录/展板（看学校要求）。</li>
+      <li>离开稿子能讲 3 分钟；能回答“这一步为什么这样做”。</li>
+    </ul>
+
+    <h3>4.2 角色分工</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>角色</th>
+            <th>负责</th>
+            <th>不负责</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>孩子</strong></td>
+            <td>选题、动手做、记录数据、失败重试、最终讲解、提交</td>
+            <td>不把 AI/老师/爸妈的成品当成自己的</td>
+          </tr>
+          <tr>
+            <td><strong>AI（豆包等）</strong></td>
+            <td>头脑风暴、解释概念、查资料线索、给修改建议、帮助调试代码/列步骤、生成参考图</td>
+            <td>不直接写完整报告/方案；不编数据；不替代孩子的理解；不决定“要做什么”</td>
+          </tr>
+          <tr>
+            <td><strong>父母</strong></td>
+            <td>安全员、时间管理员、提问者、观众、设备/账号管理员</td>
+            <td>不代做、不代写、不“帮作品做得更漂亮”让孩子失去所有权</td>
+          </tr>
+          <tr>
+            <td><strong>学校老师</strong></td>
+            <td>题目要求、评价标准、安全规范</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>辅导老师</strong></td>
+            <td>提问、审查方案可行性、演示排练、阶段性反馈</td>
+            <td>不替孩子做、不直接给成品、不把 AI 生成内容直接交给孩子</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3 五步项目闭环（建议 4—6 周一个周期）</h3>
+    <ol>
+      <li><strong>选题（第 1 周）</strong>：孩子观察生活/校园问题，提 5 个问题；豆包帮忙扩展 10 个想法；孩子选 1 个自己最想做的；父母/老师确认安全、材料和难度。</li>
+      <li><strong>调研与方案（第 2 周）</strong>：豆包帮查背景和材料，孩子<strong>至少查两个独立来源</strong>核实；画草图/写步骤；列安全注意事项；辅导老师提 2 个问题让孩子改方案。</li>
+      <li><strong>制作与测试（第 3—4 周）</strong>：孩子动手；AI 可用于查操作步骤、调试代码、计算、生成参考图；每次失败写进项目日志（“失败—原因—改动”）；父母只帮工具/安全，不包办。</li>
+      <li><strong>展示准备（第 5 周）</strong>：孩子自己写讲稿框架，豆包只能给修改建议/模拟提问；孩子练“3 分钟脱稿讲解 + 回答 3 个问题”。</li>
+      <li><strong>复盘（第 6 周）</strong>：写“我贡献了什么 / AI 帮了什么 / 我验证了什么 / 下次改进什么”，放进作品档案。</li>
+    </ol>
+
+    <h3>4.4 项目日志模板（每周 5 分钟）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>本周目标</th>
+            <th>我做了什么</th>
+            <th>AI 帮了哪一步</th>
+            <th>遇到的问题/怎么改</th>
+            <th>下周计划</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">这份日志既是学习证据，也是“防止 AI 代做”的最好办法；老师/辅导老师也能一眼看到孩子的思考过程。</p>
+
+    <h3>4.5 与辅导老师的三条约定（可直接发微信）</h3>
+    <div class="callout">
+      <p>老师您好，想和您对齐一下我们家的 AI 使用原则：<br>
+      1）作品由孩子自己选题、动手和讲解；可以用 AI 查资料、给提示、检查，但不直接用 AI 生成成品或报告。<br>
+      2）请多问他“为什么/下一步怎么做”，少直接给方案；每次课给他 3 分钟讲自己的思路。<br>
+      3）我们会让他每周记项目日志，课下我们一起配合。如果他用了 AI，会写清用在哪一步。谢谢老师！</p>
+    </div>
+
+    <h3>4.6 10 岁可做的简单作品方向</h3>
+    <ul>
+      <li>生活小发明/改进装置：如家庭节水、分类提醒、植物浇水提示。</li>
+      <li>科学实验 + 数据记录：对比实验、观察记录、图表展示。</li>
+      <li>简单电路/传感器小制作（按学校安全规范）。</li>
+      <li>编程小游戏/互动故事（用 AI 帮忙查语法/调试，但孩子自己设计玩法并理解代码）。</li>
+      <li>机械/结构作品：纸桥承重、简易小车、环保材料模型。</li>
+      <li>科普展板/小视频：内容自己查证，AI 只帮润色和排版建议。</li>
+    </ul>
+    <div class="callout danger">
+      <p><strong>安全底线：</strong>用工具/电源/化学材料必须有成人陪同；不买超出年龄的套件；不把同学照片/隐私放进作品。</p>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>5. 关系与反隐瞒系统</h2>
+    <p class="small">回应“亲子冲突 / 隐瞒”。</p>
+
+    <h3>5.1 父母先给一个承诺</h3>
+    <div class="callout">
+      <p><strong>“你说真话，我们先不骂你；先一起解决问题。”</strong></p>
+    </div>
+    <ul>
+      <li>孩子主动报告“我偷偷用了”“我看到不良内容”“我用 AI 抄了作业” → 先感谢，再处理。</li>
+      <li>区分“行为”与“人”：不说“你就是不诚实/自控力差”；说“这件事我们怎么修复”。</li>
+      <li>父母违规也道歉（比如自己餐桌刷手机、未经说明看聊天记录）。</li>
+    </ul>
+
+    <h3>5.2 每天 15 分钟专属对话（不谈成绩）</h3>
+    <ul>
+      <li>父母轮流，或每天固定一人；手机放另一个房间。</li>
+      <li>话题：今天最开心/最烦的事；如果孩子不想说，就一起散步、拼乐高、做饭，不逼问。</li>
+      <li>目的：让孩子确认“现实里有人真的听我说”，减少只找豆包/游戏倾诉。</li>
+    </ul>
+
+    <h3>5.3 每周家庭会议（20—30 分钟，孩子轮流主持）</h3>
+    <p><strong>议程：</strong></p>
+    <ol>
+      <li>本周互相说一件感谢/做得好的事。</li>
+      <li>本周 AI/屏幕用在哪？哪次有用？哪次后悔？</li>
+      <li>哪条规则有用？哪条想改？</li>
+      <li>下周一个小实验（例如：Switch 只在周末；试一次“找豆包的错”）。</li>
+      <li>下周谁负责什么（设备检查/项目日志/家庭 AI 实验室）。</li>
+    </ol>
+    <p><strong>规则：</strong>会议之外不突然加规则；会议决定写进公约；父母和孩子都签字。</p>
+
+    <h3>5.4 冲突升级时的“停—说—修”</h3>
+    <ol>
+      <li><strong>停</strong>：任何一方情绪上头，先暂停 20 分钟；不抢设备、不吼、不翻旧账。</li>
+      <li><strong>说</strong>：用“我观察到……我担心……我希望……”；孩子也说自己的感受。</li>
+      <li><strong>修</strong>：约定一个具体行动（比如“作业前先想 5 分钟”“Switch 周末玩”“每天 15 分钟聊天”），而不是“以后不许玩”。</li>
+      <li><strong>复盘</strong>：下次家庭会议看有没有用。</li>
+    </ol>
+
+    <h3>5.5 父母示范（非常重要）</h3>
+    <ul>
+      <li>你们用多种 AI 模型是优势，但孩子看到的是“爸妈也一直用”。请明确区分：
+        <ul>
+          <li>“爸妈用 AI 是工作工具，用之前知道目标，用之后会核对、会改、会负责。”</li>
+          <li>“你现在还在学怎么负责，所以我们先一起用、慢慢放开。”</li>
+        </ul>
+      </li>
+      <li>不在餐桌上处理工作；不在孩子面前说“用 AI 随便生成一个交差”；需要让孩子看到你查证 AI 的错误。</li>
+      <li>偶尔做“家庭 AI 实验室”：用豆包和 DeepSeek 回答同一个问题，比较差异、找错误——让多模型成为批判性思维教具，而不是孩子的新玩具。</li>
+    </ul>
+  </section>
+
+  <section id="s6">
+    <h2>6. 家庭公约 v0.4（可打印版）</h2>
+    <div class="pact">
+      <div class="pact-title">
+        <h3>我们家在 AI 时代怎么用设备</h3>
+        <span class="small">签字：爸爸 ______ 妈妈 ______ 孩子 ______ 日期 ______</span>
+      </div>
+      <p class="small">用法：先开家庭会议，逐条读、逐条改，最后定 5—7 条执行；规则是全家共同维护的“操作系统”。</p>
+
+      <div class="two-col">
+        <div class="card brand">
+          <h4>孩子承诺（5 条）</h4>
+          <ol>
+            <li>作业先自己想 5 分钟，再问豆包；只要提示，不要答案；不让 AI 代写。</li>
+            <li>豆包和 iPad 只在客厅用，不进卧室；按约定时间，到点停。</li>
+            <li>不把姓名、学校、住址、照片、声音、密码、同学信息告诉 AI；不看不该看的内容。</li>
+            <li>遇到不舒服的内容/被 AI 吓到/停不下来，立刻告诉爸妈。</li>
+            <li>科创作品自己动手、自己讲；用了 AI 就写清用在哪一步。</li>
+          </ol>
+        </div>
+        <div class="card blue">
+          <h4>父母承诺（5 条）</h4>
+          <ol>
+            <li>餐桌和卧室无手机；睡前 1 小时全家不用屏幕。</li>
+            <li>每天至少 15 分钟放下手机，专心听孩子说话。</li>
+            <li>说真话先不骂；先解决问题，再谈后果。</li>
+            <li>不用 AI 替孩子做作业/作品；不双标，自己用 AI 也遵守诚信和隐私。</li>
+            <li>每周家庭会议听孩子意见，规则可以改；父母违规也道歉。</li>
+          </ol>
+        </div>
+      </div>
+
+      <h4>设备规则</h4>
+      <ul>
+        <li><strong>iPad</strong>：儿童账户/受限模式；白名单 App；支付需批准；不进卧室。</li>
+        <li><strong>Switch</strong>：客厅主机；家长控制；只玩年龄适宜游戏；不向陌生人开放在线；不内购；建议主要放周末。</li>
+        <li><strong>豆包</strong>：家长账号、客厅、家长知情；不独立注册；单次限时；三句话复盘。</li>
+        <li><strong>父母工作 AI</strong>：不放在孩子可自由使用的入口；需要比较时父母陪同。</li>
+      </ul>
+
+      <h4>违规修复</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>情况</th>
+              <th>处理</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>用豆包抄作业</td>
+              <td>重做 + 写“AI 帮了哪步、我自己做了什么”；下次先想 5 分钟</td>
+            </tr>
+            <tr>
+              <td>超时/不肯停</td>
+              <td>当天结束；第二天缩短时间；一起找替代活动；不羞辱</td>
+            </tr>
+            <tr>
+              <td>偷偷用/隐瞒</td>
+              <td>先感谢说真话；一起看发生了什么；调整规则；恢复信任从小任务开始</td>
+            </tr>
+            <tr>
+              <td>看到不良内容</td>
+              <td>先安抚；保存/屏蔽/举报；检查设备设置</td>
+            </tr>
+            <tr>
+              <td>亲子吵起来</td>
+              <td>暂停 20 分钟；按“停—说—修”复盘；必要时家庭会议重定规则</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="s7">
+    <h2>7. 第一周执行表（最小可行）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>时间</th>
+            <th>动作</th>
+            <th>谁</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>今晚</td>
+            <td><span class="check"></span>15 分钟散步/聊天：“豆包哪里好玩？有没有怪怪的时候？”只听听</td>
+            <td>爸妈任一人</td>
+          </tr>
+          <tr>
+            <td>今晚</td>
+            <td><span class="check"></span>检查 iPad/Switch/豆包：儿童账户、支付、隐私权限、工作账号退出/加锁</td>
+            <td>爸妈</td>
+          </tr>
+          <tr>
+            <td>今晚</td>
+            <td><span class="check"></span>充电器移到客厅；卧室清屏</td>
+            <td>全家</td>
+          </tr>
+          <tr>
+            <td>明天</td>
+            <td><span class="check"></span>开 20 分钟“爸妈对齐会”：统一三条底线 + 谁负责什么</td>
+            <td>爸爸 + 妈妈</td>
+          </tr>
+          <tr>
+            <td>本周内</td>
+            <td><span class="check"></span>30 分钟家庭会议：把公约改成“我们家版本”，签名字</td>
+            <td>全家</td>
+          </tr>
+          <tr>
+            <td>本周内</td>
+            <td><span class="check"></span>试一次“5 分钟规则 + 提示阶梯 + 三句话复盘”</td>
+            <td>孩子 + 一位家长</td>
+          </tr>
+          <tr>
+            <td>本周内</td>
+            <td><span class="check"></span>试一次“找豆包的错”：问孩子熟悉的问题，查书/权威来源验证</td>
+            <td>全家</td>
+          </tr>
+          <tr>
+            <td>周末</td>
+            <td><span class="check"></span>第一次 30 分钟“家庭 AI 实验室”（选一个：豆包 vs DeepSeek 对比 / 错题出题 / 项目头脑风暴）</td>
+            <td>全家</td>
+          </tr>
+          <tr>
+            <td>周末</td>
+            <td><span class="check"></span>问辅导老师要本学期科创要求，发“三条约定”；确定一个简单作品方向</td>
+            <td>爸爸或妈妈</td>
+          </tr>
+          <tr>
+            <td>周日</td>
+            <td><span class="check"></span>15 分钟家庭复盘：哪条规则有用、哪条太严、下周改什么</td>
+            <td>全家</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="s8">
+    <h2>8. 观察指标（试行 2—4 周）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>绿灯（继续）</th>
+            <th>黄灯（调整）</th>
+            <th>红灯（暂停 + 面谈/求助）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>思考</strong></td>
+            <td>先想 5 分钟；能讲清思路；用提示不用答案</td>
+            <td>提醒后才想；偶尔直接要答案</td>
+            <td>长期抄答案；拒绝思考；作业“AI 味”重</td>
+          </tr>
+          <tr>
+            <td><strong>学习</strong></td>
+            <td>错题本坚持；独立完成率上升；愿意讲</td>
+            <td>时做时不做；只求快</td>
+            <td>成绩/作业明显下滑；撒谎</td>
+          </tr>
+          <tr>
+            <td><strong>科创</strong></td>
+            <td>每周有日志；能讲自己做了什么</td>
+            <td>依赖老师/AI 给方案</td>
+            <td>作品不是自己做的；讲不出来</td>
+          </tr>
+          <tr>
+            <td><strong>设备/内容</strong></td>
+            <td>公共区域；到点停；遇不适会说</td>
+            <td>提醒后才停；试探边界</td>
+            <td>偷偷用/夜里用；接触不良内容；被诱导</td>
+          </tr>
+          <tr>
+            <td><strong>亲子</strong></td>
+            <td>愿意聊；冲突后能修复</td>
+            <td>偶尔隐瞒；争吵增多</td>
+            <td>长期隐瞒；只跟 AI 说心事；情绪异常</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="s9">
+    <h2>9. 还需要你补充的信息（v0.6）</h2>
+    <ol>
+      <li>孩子<strong>几年级</strong>？学校科创是什么方向/要求（作品、实验、编程、小发明？截止时间？）。</li>
+      <li>豆包具体怎么用：iPad 还是手机？谁的账号？孩子独立用还是家长在场？每天多久？主要聊什么？你说“停”时他通常什么反应？</li>
+      <li><strong>学习差距具体在哪科/哪块</strong>？辅导老师多久一次、目前怎么配合？</li>
+      <li>Switch 目前玩什么游戏？有没有联机/内购？家长控制设了吗？</li>
+      <li>爸妈对“每天 15 分钟专属对话 + 每周一次家庭会议”能坚持吗？谁主要负责？</li>
+      <li>孩子学校有没有上过 AI 课？他现在对 AI 最好奇/最相信什么？</li>
+    </ol>
+  </section>
+
+  <section id="s10">
+    <h2>10. 本版变化与依据（v0.5）</h2>
+    <h3>v0.4 已纳入的变化</h3>
+    <ul>
+      <li>加入 <strong>iPad 共用、Switch、父母多模型</strong> 三个现实变量，做出设备管理表。</li>
+      <li>把“独立思考 + 学习差距”做成 <strong>5 分钟规则/提示阶梯/错题本 2.0/辅导老师对齐</strong> 的可执行系统。</li>
+      <li>把“学校科创 + 制作简单作品”做成 <strong>五步项目闭环 + 角色分工 + 项目日志 + 老师三条约定</strong>。</li>
+      <li>把“亲子冲突/隐瞒”做成 <strong>说真话免责 + 每日对话 + 家庭会议 + 冲突修复脚本</strong>。</li>
+      <li>明确父母多模型使用既是优势也是双标风险，增加 <strong>父母示范与工作账号隔离</strong>。</li>
+    </ul>
+    <h3>v0.5 新增</h3>
+    <ul>
+      <li>新增 <strong>3.6 AI 基本常识课（10 岁版 · 4 周闯关）</strong>：8 个核心概念、7 个动手实验/游戏、4 周路线、10 题小测、6 句口诀。</li>
+    </ul>
+
+    <h3>主要依据</h3>
+    <p class="small">完整来源见 v0.1 文档，包括：中国青少年研究中心 2025 年未成年人 AI 调查（中国教育报/中国儿童中心）、教育部《中小学生成式人工智能使用指南（2025 年版）》、新华社“思维代餐”报道、北京日报 AI 未成年人模式调查、澎湃 AI 带娃案例、MIT Media Lab “Your Brain on ChatGPT”研究、Common Sense Media 2025 青少年 AI 伴侣调查、UNESCO 生成式 AI 教育指南、UNICEF 2025《AI 与儿童指南》、美国儿科学会数字生态建议、Internet Matters 家庭 AI 安全指南。</p>
+    <p class="small">提醒：涉及孩子心理健康、医疗、法律问题时，请寻求真人专业人士帮助。本方案是家庭讨论稿，不是临床或法律建议。</p>
+  </section>
+
+  <footer class="footer">
+    <p><strong>版本：</strong>v0.5（2026-12-15） · 10 岁家庭定制版 · HTML 输出<br>
+    下一步：根据第 9 节补充信息，生成 v0.6 执行版（含具体周计划、科创项目选题与设备设置步骤）。</p>
+  </footer>
+
+</div>
+</body>
+</html>
