@@ -1310,13 +1310,16 @@
     scoreEl.textContent = Number.isInteger(raw) ? String(raw) : raw.toFixed(1);
 
     let msg;
+    const min = Math.min(b, t, p);
     if (b === 0 || t === 0 || p === 0) {
       msg = "成果 = 0：乘法里任何一项是 0，结果就是 0。试试把那一项拉回来。";
     } else if (b === 10 && t === 10 && p === 10) {
       msg = "三项满分，成果 100！现实里没有满分，但“人”这一项最值得一直练。";
-    } else if (p <= b && p <= t) {
-      msg = "“人”这一项最低：会不会说清问题、检查答案、自己动手，决定最后跑多远。";
-    } else if (b <= t) {
+    } else if (b === t && t === p) {
+      msg = "三项一样高，成果不错。试试把任意一项拖到 0，或把某一项拉高看看变化！";
+    } else if (p === min) {
+      msg = "“人”这一项偏低：会不会说清问题、检查答案、自己动手，决定最后跑多远。";
+    } else if (b === min) {
       msg = "“大脑”是当前天花板：可以换更合适的 AI，或把大问题拆成小问题。";
     } else {
       msg = "“工具”不够：需要能查资料、运行程序、做作品的装备。";
