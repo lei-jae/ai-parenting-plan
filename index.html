@@ -331,6 +331,81 @@
 
   .small { font-size: 13px; color: var(--muted); }
 
+  .game {
+    border: 1.5px solid var(--brand);
+    border-radius: 14px;
+    padding: 18px 20px;
+    background: #f7fdfb;
+    margin: 16px 0;
+  }
+
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px 18px;
+    margin: 12px 0;
+  }
+
+  .slider-row label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .slider-row output {
+    color: var(--brand-dark);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slider-row input[type="range"] {
+    width: 100%;
+    accent-color: var(--brand);
+    cursor: pointer;
+  }
+
+  .game-result {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--brand-dark);
+    margin: 8px 0 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .game-result .small { font-weight: 500; }
+
+  .game-msg {
+    min-height: 1.7em;
+    margin: 4px 0 10px;
+    font-weight: 600;
+  }
+
+  .game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+
+  .game-actions button {
+    appearance: none;
+    border: 1px solid var(--brand);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--brand-dark);
+    padding: 7px 13px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .game-actions button:hover { background: var(--brand-soft); }
+  .game-actions button:active { transform: translateY(1px); }
+
   @media (max-width: 640px) {
     .layout { padding: 14px 10px 40px; }
     .hero { padding: 24px 20px 22px; border-radius: 18px; }
@@ -631,6 +706,32 @@
       <p style="font-size:17px;text-align:center;font-weight:700;color:var(--brand-dark);margin:10px 0;">AI 的本事 = 🧠 大脑（模型能力） × 🧰 工具（装备能力） × 🏎️ 人（会不会指挥）</p>
       <p>乘法最厉害的地方：<strong>任何一项是 0，结果就是 0。</strong>同一个 AI，会不会把问题说清楚、会不会检查对错、会不会自己动手，决定最后能做出什么。工具对所有人都一样，但“人”这一项要靠自己练。</p>
       <p><strong>Agent（智能小助手）= Model（大脑） + Harness（装备）</strong>：只有大脑只能“想”，有了装备才能查文件、打开网页、运行程序、做出作品。就像超级英雄 = 超能力 + 装备。</p>
+    </div>
+
+    <div class="game" id="ai-power-game">
+      <div class="pact-title"><h3>🎮 互动小游戏：AI 本事乘法表</h3><span class="small">拖动滑块，看看成果</span></div>
+      <div class="game-grid">
+        <div class="slider-row">
+          <label for="g-brain">🧠 大脑（模型能力） <output id="v-brain">8</output></label>
+          <input id="g-brain" type="range" min="0" max="10" step="1" value="8">
+        </div>
+        <div class="slider-row">
+          <label for="g-tools">🧰 工具（装备能力） <output id="v-tools">8</output></label>
+          <input id="g-tools" type="range" min="0" max="10" step="1" value="8">
+        </div>
+        <div class="slider-row">
+          <label for="g-person">🏎️ 人（会不会指挥） <output id="v-person">8</output></label>
+          <input id="g-person" type="range" min="0" max="10" step="1" value="8">
+        </div>
+      </div>
+      <div class="game-result" aria-live="polite"><span id="g-score">51.2</span><span class="small"> / 100</span></div>
+      <p class="game-msg" id="g-msg">三项都还行，成果就不错。试试把任意一项拖到 0！</p>
+      <div class="game-actions">
+        <button type="button" data-game-preset="full">三项满分</button>
+        <button type="button" data-game-preset="no-person">试试“人 = 0”</button>
+        <button type="button" data-game-preset="reset">回到 8/8/8</button>
+      </div>
+      <p class="small">规则：AI 的本事 = 大脑 × 工具 × 人；得分 = 三项相乘 ÷ 10（满分 100）。任何一项是 0，结果就是 0。</p>
     </div>
 
     <div class="callout warn">
@@ -1166,7 +1267,7 @@
     </ul>
     <h3>v0.5 新增</h3>
     <ul>
-      <li>新增 <strong>3.6 AI 基本常识课（10 岁版 · 4 周闯关）</strong>：AI 本事乘法公式、8 个核心概念、8 个动手实验/游戏、4 周路线、13 题小测、7 句口诀。</li>
+      <li>新增 <strong>3.6 AI 基本常识课（10 岁版 · 4 周闯关）</strong>：AI 本事乘法公式 + 可交互小游戏、8 个核心概念、8 个动手实验/游戏、4 周路线、13 题小测、7 句口诀。</li>
     </ul>
 
     <h3>主要依据</h3>
@@ -1181,5 +1282,65 @@
   </footer>
 
 </div>
+<script>
+(function () {
+  const state = {
+    brain: document.getElementById("g-brain"),
+    tools: document.getElementById("g-tools"),
+    person: document.getElementById("g-person")
+  };
+  const out = {
+    brain: document.getElementById("v-brain"),
+    tools: document.getElementById("v-tools"),
+    person: document.getElementById("v-person")
+  };
+  const scoreEl = document.getElementById("g-score");
+  const msgEl = document.getElementById("g-msg");
+  if (!state.brain || !state.tools || !state.person || !scoreEl || !msgEl) return;
+
+  function update() {
+    const b = Number(state.brain.value);
+    const t = Number(state.tools.value);
+    const p = Number(state.person.value);
+    out.brain.textContent = b;
+    out.tools.textContent = t;
+    out.person.textContent = p;
+
+    const raw = (b * t * p) / 10;
+    scoreEl.textContent = Number.isInteger(raw) ? String(raw) : raw.toFixed(1);
+
+    let msg;
+    if (b === 0 || t === 0 || p === 0) {
+      msg = "成果 = 0：乘法里任何一项是 0，结果就是 0。试试把那一项拉回来。";
+    } else if (b === 10 && t === 10 && p === 10) {
+      msg = "三项满分，成果 100！现实里没有满分，但“人”这一项最值得一直练。";
+    } else if (p <= b && p <= t) {
+      msg = "“人”这一项最低：会不会说清问题、检查答案、自己动手，决定最后跑多远。";
+    } else if (b <= t) {
+      msg = "“大脑”是当前天花板：可以换更合适的 AI，或把大问题拆成小问题。";
+    } else {
+      msg = "“工具”不够：需要能查资料、运行程序、做作品的装备。";
+    }
+    msgEl.textContent = msg;
+  }
+
+  Object.values(state).forEach(function (el) {
+    el.addEventListener("input", update);
+  });
+
+  document.querySelectorAll("[data-game-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const preset = btn.getAttribute("data-game-preset");
+      const values = preset === "full" ? [10, 10, 10] : preset === "no-person" ? [10, 10, 0] : [8, 8, 8];
+      state.brain.value = values[0];
+      state.tools.value = values[1];
+      state.person.value = values[2];
+      update();
+    });
+  });
+
+  update();
+})();
+</script>
 </body>
 </html>
